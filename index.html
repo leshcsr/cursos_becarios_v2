@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cursos gratuitos para becarios | Fundación Ciudad Maderas</title>
+  <meta name="description" content="Cursos gratuitos seleccionados para nuestros becarios universitarios. Aprende, completa y sube tu evidencia.">
+  <meta name="theme-color" content="#0f4c5c">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="./css/estilos.css">
+</head>
+<body>
+
+  <!-- ===================== ENCABEZADO ===================== -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a href="#inicio" class="logo">
+        <span class="logo__marca" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20V6M6 12l6-6 6 6"/></svg>
+        </span>
+        Fundación Ciudad Maderas
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <button id="boton-menu" class="menu__boton-movil" aria-expanded="false" aria-controls="menu">
+          <span class="solo-lector">Abrir menú</span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <ul id="menu" class="menu">
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#cursos">Cursos</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+          <li><a href="#evidencia" class="boton boton--acento">Subir evidencia</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== PORTADA ===================== -->
+    <section id="inicio" class="portada">
+      <div class="contenedor portada__grid">
+        <div class="aparecer">
+          <span class="seccion__etiqueta">Programa de becarios</span>
+          <h1 class="portada__titulo">Aprende hoy lo que vas a <span class="resaltado">usar mañana</span>.</h1>
+          <p class="portada__texto">
+            Seleccionamos cursos gratuitos que te preparan para tu vida profesional.
+            Elige uno, complétalo a tu ritmo y comparte tu constancia con nosotros.
+          </p>
+          <div class="portada__acciones">
+            <a href="#cursos" class="boton boton--principal">
+              Ver cursos
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a href="#como-funciona" class="boton boton--contorno">¿Cómo funciona?</a>
+          </div>
+        </div>
+
+        <div class="portada__imagen aparecer">
+          <img src="./img/estudiantes.png" alt="Tres estudiantes universitarios estudiando juntos con una laptop y cuadernos">
+          <div class="portada__dato">
+            <strong><span id="total-cursos">0</span> cursos</strong>
+            100% gratuitos
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO FUNCIONA ===================== -->
+    <section id="como-funciona" class="seccion seccion--suave">
+      <div class="contenedor">
+        <span class="seccion__etiqueta">Cómo funciona</span>
+        <h2 class="seccion__titulo">Tres pasos, a tu ritmo</h2>
+        <p class="seccion__intro">No necesitas crear cuenta en esta página. Solo elige, aprende y comparte tu evidencia.</p>
+
+        <ol class="pasos">
+          <li class="paso aparecer">
+            <h3>Elige un curso</h3>
+            <p>Explora la lista y filtra por el tema que más te interese para tu carrera.</p>
+          </li>
+          <li class="paso aparecer">
+            <h3>Complétalo</h3>
+            <p>El curso se toma en la plataforma original. Al terminar, descarga tu certificado o haz una captura.</p>
+          </li>
+          <li class="paso aparecer">
+            <h3>Sube tu evidencia</h3>
+            <p>Llena el formulario con tus datos y adjunta tu constancia para que la registremos.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== CURSOS ===================== -->
+    <section id="cursos" class="seccion">
+      <div class="contenedor">
+        <span class="seccion__etiqueta">Catálogo</span>
+        <h2 class="seccion__titulo">Cursos disponibles</h2>
+        <p class="seccion__intro">Todos son gratuitos y fueron elegidos por nuestro equipo. Agregamos cursos nuevos con frecuencia.</p>
+
+        <div class="herramientas">
+          <label class="buscador">
+            <span class="solo-lector">Buscar curso</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="buscar-curso" type="search" placeholder="Buscar por nombre o tema...">
+          </label>
+          <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoría"></div>
+          <p id="conteo" class="resultado-conteo" aria-live="polite"></p>
+        </div>
+
+        <!-- Las tarjetas se generan desde js/cursos.js -->
+        <div id="lista-cursos" class="cursos"></div>
+      </div>
+    </section>
+
+    <!-- ===================== EVIDENCIA ===================== -->
+    <section id="evidencia" class="seccion seccion--suave">
+      <div class="contenedor">
+        <div class="evidencia aparecer">
+          <div>
+            <h2>¿Terminaste un curso? Sube tu evidencia</h2>
+            <p>
+              Registrar tus cursos nos ayuda a dar seguimiento a tu desarrollo
+              dentro del programa. Te tomará menos de cinco minutos.
+            </p>
+            <a href="#" data-formulario class="boton boton--acento" target="_blank" rel="noopener noreferrer">
+              Ir al formulario
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              <span class="solo-lector">(se abre en una pestaña nueva)</span>
+            </a>
+          </div>
+
+          <ul class="lista-revision" aria-label="Qué necesitas tener a la mano">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+              Tu nombre completo y correo, tal como están registrados en la beca.
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+              El nombre del curso que completaste.
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+              Tu certificado en PDF o una captura de pantalla donde se vea tu nombre.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PREGUNTAS FRECUENTES ===================== -->
+    <section id="preguntas" class="seccion">
+      <div class="contenedor">
+        <span class="seccion__etiqueta">Dudas</span>
+        <h2 class="seccion__titulo">Preguntas frecuentes</h2>
+
+        <div class="preguntas">
+          <details class="pregunta">
+            <summary>¿Los cursos tienen algún costo?</summary>
+            <p>No. Todos los cursos de esta lista son gratuitos. Si alguna plataforma te pide pagar, avísanos para revisarlo.</p>
+          </details>
+          <details class="pregunta">
+            <summary>¿Cuántos cursos puedo tomar?</summary>
+            <p>Los que quieras. Te recomendamos empezar por uno relacionado con tu carrera y completarlo antes de iniciar otro.</p>
+          </details>
+          <details class="pregunta">
+            <summary>¿Qué hago si el curso no da certificado?</summary>
+            <p>Sube una captura de pantalla donde se vea tu nombre y el avance al 100%.</p>
+          </details>
+          <details class="pregunta">
+            <summary>¿Puedo sugerir un curso?</summary>
+            <p>¡Claro! Compártelo con tu coordinador o coordinadora del programa y lo revisaremos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span class="logo">Fundación Ciudad Maderas</span>
+      <p>&copy; <span id="anio"></span> Fundación Ciudad Maderas. Programa de apoyo a becarios universitarios.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts: primero los datos, después la lógica -->
+  <script src="./js/cursos.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

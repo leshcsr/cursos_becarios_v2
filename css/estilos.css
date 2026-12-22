@@ -1,0 +1,330 @@
+/* =========================================================
+   ESTILOS DE LA PÁGINA DE CURSOS
+   ---------------------------------------------------------
+   Para cambiar los colores de TODA la página, edita solo
+   las variables de la sección "1. COLORES".
+   ========================================================= */
+
+/* ---------- 1. COLORES (cámbialos aquí) ---------- */
+:root {
+  --color-principal: #0f4c5c;        /* Azul petróleo: botones, títulos, encabezado */
+  --color-principal-oscuro: #0a3742; /* Versión oscura del principal (hover, pie de página) */
+  --color-acento: #f2b33d;           /* Amarillo: resaltados y botón de evidencia */
+  --color-fondo: #ffffff;            /* Fondo general */
+  --color-fondo-suave: #f2f6f6;      /* Fondo de secciones alternas y tarjetas */
+  --color-texto: #1b2b30;            /* Texto principal */
+  --color-texto-suave: #546a70;      /* Texto secundario */
+  --color-borde: #dbe5e6;            /* Líneas y bordes */
+
+  /* ---------- 2. TIPOGRAFÍA ---------- */
+  --fuente-titulos: "Bricolage Grotesque", system-ui, sans-serif;
+  --fuente-texto: "Inter", system-ui, sans-serif;
+
+  /* ---------- 3. MEDIDAS ---------- */
+  --radio: 14px;          /* Redondeo de esquinas */
+  --ancho-maximo: 1160px; /* Ancho máximo del contenido */
+}
+
+/* ---------- 4. BASE ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.15;
+  color: var(--color-principal);
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.seccion { padding: 88px 0; }
+.seccion--suave { background: var(--color-fondo-suave); }
+
+.seccion__etiqueta {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  margin-bottom: 12px;
+}
+
+.seccion__titulo { font-size: clamp(30px, 4vw, 44px); margin-bottom: 16px; }
+.seccion__intro { color: var(--color-texto-suave); max-width: 620px; margin-bottom: 40px; }
+
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- 5. BOTONES ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.boton:hover { transform: translateY(-2px); }
+.boton:focus-visible { outline: 3px solid var(--color-acento); outline-offset: 3px; }
+
+.boton--principal { background: var(--color-principal); color: var(--color-fondo); }
+.boton--principal:hover { background: var(--color-principal-oscuro); }
+
+.boton--acento { background: var(--color-acento); color: var(--color-principal-oscuro); }
+
+.boton--contorno { border-color: var(--color-principal); color: var(--color-principal); background: transparent; }
+.boton--contorno:hover { background: var(--color-principal); color: var(--color-fondo); }
+
+/* ---------- 6. ENCABEZADO ---------- */
+.encabezado {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--color-fondo);
+  transition: box-shadow 0.3s;
+}
+.encabezado--con-sombra { box-shadow: 0 2px 16px rgba(15, 76, 92, 0.12); }
+
+.encabezado__fila {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--fuente-titulos);
+  font-weight: 700; font-size: 20px;
+  color: var(--color-principal);
+  text-decoration: none;
+}
+.logo__marca {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: grid; place-items: center;
+  background: var(--color-acento); color: var(--color-principal-oscuro);
+}
+
+.menu { display: flex; align-items: center; gap: 28px; list-style: none; }
+.menu a { text-decoration: none; font-weight: 500; color: var(--color-texto); }
+.menu a:hover { color: var(--color-principal); }
+
+.menu__boton-movil {
+  display: none;
+  background: none; border: 0; cursor: pointer;
+  color: var(--color-principal); padding: 8px;
+}
+
+/* ---------- 7. PORTADA (HERO) ---------- */
+.portada { padding: 64px 0 96px; }
+
+.portada__grid {
+  display: grid; gap: 56px; align-items: center;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.portada__titulo { font-size: clamp(40px, 6vw, 68px); margin-bottom: 24px; }
+
+/* Elemento distintivo: el "resaltador" amarillo */
+.resaltado {
+  background: linear-gradient(transparent 58%, var(--color-acento) 58%);
+  padding: 0 4px;
+}
+
+.portada__texto { font-size: 18px; color: var(--color-texto-suave); max-width: 520px; margin-bottom: 32px; }
+.portada__acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.portada__imagen { position: relative; }
+.portada__imagen img {
+  position: relative; z-index: 1;
+  border-radius: var(--radio);
+  aspect-ratio: 4 / 3.4; object-fit: cover; width: 100%;
+}
+.portada__imagen::before {
+  content: ""; position: absolute; inset: 20px -20px -20px 20px;
+  border-radius: var(--radio); background: var(--color-acento);
+}
+
+.portada__dato {
+  position: absolute; z-index: 2; left: -24px; bottom: 28px;
+  background: var(--color-fondo); border-radius: var(--radio);
+  padding: 14px 18px; box-shadow: 0 10px 30px rgba(15, 76, 92, 0.18);
+  font-size: 14px; color: var(--color-texto-suave);
+}
+.portada__dato strong { display: block; font-family: var(--fuente-titulos); font-size: 22px; color: var(--color-principal); }
+
+/* ---------- 8. CÓMO FUNCIONA ---------- */
+.pasos { display: grid; gap: 24px; grid-template-columns: repeat(3, 1fr); list-style: none; counter-reset: paso; }
+
+.paso {
+  background: var(--color-fondo); border-radius: var(--radio);
+  padding: 28px; border: 1px solid var(--color-borde);
+  counter-increment: paso;
+}
+.paso::before {
+  content: counter(paso);
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--color-principal); color: var(--color-fondo);
+  font-family: var(--fuente-titulos); font-weight: 700; font-size: 20px;
+  margin-bottom: 18px;
+}
+.paso h3 { font-size: 21px; margin-bottom: 8px; }
+.paso p { color: var(--color-texto-suave); }
+
+/* ---------- 9. CURSOS: BUSCADOR Y FILTROS ---------- */
+.herramientas { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+
+.buscador {
+  display: flex; align-items: center; gap: 10px;
+  max-width: 460px; padding: 0 16px;
+  border: 2px solid var(--color-borde); border-radius: 999px;
+  background: var(--color-fondo); color: var(--color-texto-suave);
+}
+.buscador:focus-within { border-color: var(--color-principal); }
+.buscador input {
+  flex: 1; border: 0; outline: 0; background: transparent;
+  padding: 13px 0; font: inherit; color: var(--color-texto);
+}
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtro {
+  padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--color-borde); background: var(--color-fondo);
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--color-texto);
+  transition: background 0.2s, color 0.2s;
+}
+.filtro:hover { border-color: var(--color-principal); }
+.filtro--activo { background: var(--color-principal); border-color: var(--color-principal); color: var(--color-fondo); }
+
+.resultado-conteo { font-size: 14px; color: var(--color-texto-suave); }
+
+/* ---------- 10. TARJETAS DE CURSO ---------- */
+.cursos { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); }
+
+.curso {
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--color-fondo); border: 1px solid var(--color-borde);
+  border-radius: var(--radio); padding: 24px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.curso:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15, 76, 92, 0.12); }
+
+.curso__cabecera { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.curso__categoria {
+  font-size: 13px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--color-fondo-suave); color: var(--color-principal);
+}
+.curso__nuevo {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--color-acento); color: var(--color-principal-oscuro);
+}
+
+.curso__titulo { font-size: 21px; }
+.curso__plataforma { font-size: 14px; font-weight: 600; color: var(--color-texto-suave); }
+.curso__descripcion { color: var(--color-texto-suave); font-size: 15px; flex: 1; }
+
+.curso__datos { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--color-texto); list-style: none; }
+.curso__datos li { display: flex; align-items: center; gap: 6px; }
+
+.curso .boton { justify-content: center; margin-top: 4px; }
+
+.sin-resultados {
+  grid-column: 1 / -1; text-align: center; padding: 48px 20px;
+  color: var(--color-texto-suave);
+}
+
+/* ---------- 11. EVIDENCIA ---------- */
+.evidencia {
+  display: grid; gap: 40px; grid-template-columns: 1.2fr 1fr; align-items: center;
+  background: var(--color-principal); color: var(--color-fondo);
+  border-radius: calc(var(--radio) * 2); padding: 56px;
+}
+.evidencia h2 { color: var(--color-fondo); font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; }
+.evidencia p { opacity: 0.9; margin-bottom: 28px; }
+
+.lista-revision { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.lista-revision li {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--color-principal-oscuro); padding: 16px; border-radius: var(--radio);
+}
+.lista-revision svg { flex-shrink: 0; color: var(--color-acento); margin-top: 2px; }
+
+/* ---------- 12. PREGUNTAS FRECUENTES ---------- */
+.preguntas { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
+.pregunta { background: var(--color-fondo); border: 1px solid var(--color-borde); border-radius: var(--radio); }
+.pregunta summary {
+  cursor: pointer; list-style: none; padding: 20px 24px;
+  font-weight: 600; display: flex; justify-content: space-between; gap: 16px;
+}
+.pregunta summary::-webkit-details-marker { display: none; }
+.pregunta summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--color-principal); transition: transform 0.2s; }
+.pregunta[open] summary::after { transform: rotate(45deg); }
+.pregunta p { padding: 0 24px 20px; color: var(--color-texto-suave); }
+
+/* ---------- 13. PIE DE PÁGINA ---------- */
+.pie { background: var(--color-principal-oscuro); color: var(--color-fondo); padding: 40px 0; font-size: 14px; }
+.pie__fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+.pie .logo { color: var(--color-fondo); }
+.pie p { opacity: 0.8; }
+
+/* ---------- 14. ANIMACIÓN AL HACER SCROLL ---------- */
+.aparecer { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.aparecer--visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .aparecer { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- 15. DISEÑO PARA TABLETA Y CELULAR ---------- */
+@media (max-width: 960px) {
+  .portada__grid, .evidencia { grid-template-columns: 1fr; }
+  .cursos { grid-template-columns: repeat(2, 1fr); }
+  .pasos { grid-template-columns: 1fr; }
+  .evidencia { padding: 36px 24px; }
+}
+
+@media (max-width: 720px) {
+  .seccion { padding: 64px 0; }
+  .cursos { grid-template-columns: 1fr; }
+  .portada { padding: 32px 0 72px; }
+  .portada__dato { left: 12px; }
+
+  .menu__boton-movil { display: block; }
+  .menu {
+    display: none;
+    position: absolute; top: 72px; left: 0; right: 0;
+    flex-direction: column; align-items: flex-start; gap: 18px;
+    padding: 24px 20px; background: var(--color-fondo);
+    box-shadow: 0 12px 20px rgba(15, 76, 92, 0.12);
+  }
+  .menu--abierto { display: flex; }
+}
