@@ -17,7 +17,7 @@ img/              → Imágenes
 - **Agregar un curso:** abre `js/cursos.js`, copia un bloque `{ ... }` y cambia sus datos.
 - **Cambiar el formulario:** en `js/cursos.js`, reemplaza el valor de `ENLACE_FORMULARIO`.
 - **Cambiar colores:** en `css/estilos.css`, edita las variables `--color-...` dentro de `:root`.
-- **Cambiar el nombre de la institución:** busca "Fundación Impulso" en `index.html`.
+- **Cambiar el nombre de la institución:** busca "Fundación Ciudad Maderas" en `index.html`.
 
 ## Publicar en GitHub Pages
 
