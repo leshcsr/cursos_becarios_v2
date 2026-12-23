@@ -26,7 +26,7 @@ const ENLACE_FORMULARIO = "https://forms.gle/REEMPLAZA-ESTE-ENLACE";
 */
 const CURSOS = [
   {
-    titulo: "Fundamentos de marketing digital",
+    titulo: "Fundamentos de marketing prueba",
     plataforma: "Google Actívate",
     categoria: "Marketing",
     duracion: "40 horas",
