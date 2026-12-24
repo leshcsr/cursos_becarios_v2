@@ -7,9 +7,9 @@
 
 /* ---------- 1. COLORES (cámbialos aquí) ---------- */
 :root {
-  --color-principal: #0f4c5c;        /* Azul petróleo: botones, títulos, encabezado */
-  --color-principal-oscuro: #0a3742; /* Versión oscura del principal (hover, pie de página) */
-  --color-acento: #f2b33d;           /* Amarillo: resaltados y botón de evidencia */
+  --color-principal: #033C54;        /* Azul petróleo: botones, títulos, encabezado */
+  --color-principal-oscuro: #011E36; /* Versión oscura del principal (hover, pie de página) */
+  --color-acento: #B5A268;           /* Amarillo: resaltados y botón de evidencia */
   --color-fondo: #ffffff;            /* Fondo general */
   --color-fondo-suave: #f2f6f6;      /* Fondo de secciones alternas y tarjetas */
   --color-texto: #1b2b30;            /* Texto principal */
